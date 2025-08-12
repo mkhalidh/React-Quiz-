@@ -30,6 +30,26 @@ export default function Quiz() {
     wrong: 0,
   });
 
+
+  const handleTimeOut = () => {
+    // Simulate clicking a wrong answer
+    setAnswer((answer) => ({ ...answer, wrong: answer.wrong + 1 }));
+    setScoreBar({ ...scoreBar, danger: dangerBar(), yellow: yellowBar() });
+    setInformAnswer("wrong");
+    setDisableOption(true);
+  
+    // Highlight correct answer in UI
+    buttonRef?.current.forEach((btn) => {
+      if (btn) {
+        if (btn.innerText === quizArray[currentQuestion].correct_answer) {
+          btn.classList.add("correct");
+        } else {
+          btn.classList.remove("quiz__hover");
+        }
+      }
+    });
+  };
+  
   // UseEffect hook for setting default behaviour of  functions , setting options and etc...
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -176,7 +196,13 @@ export default function Quiz() {
               </h1>
               <div>
                 <WatchIcon />
-                <Timer />
+                <Timer
+  key={currentQuestion}                  // ← forces remount & restart each question
+  handleTimeOut={handleTimeOut}
+  currentQuestion={currentQuestion}
+  disableOption={disableOption}         // ← so timer knows if user already answered
+/>
+
               </div>
             </div>
             <div className="star">

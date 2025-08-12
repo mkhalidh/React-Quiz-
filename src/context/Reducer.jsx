@@ -1,15 +1,16 @@
 export const reducer = (state, action) => {
   switch (action.type) {
     case "timeOut": {
-      if (action.payload.timeOut) {
-        return { ...state, user: action.payload };
+      // Only set user to true when timeout happens
+      if (action.payload.timeOut === true) {
+        return { ...state, user: true };
       } else {
-        console.log(`invalid data in USER_LOGIN reducer `);
+        console.log("Invalid data in timeOut reducer");
         return state;
       }
     }
-    default: {
+
+    default:
       return state;
-    }
   }
 };
